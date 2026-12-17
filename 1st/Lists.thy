@@ -4,46 +4,36 @@ begin
 
 section \<open> Lists \<close>
 
-datatype natprod = pair "nat * nat"
+datatype natprod = pair nat nat
 
 fun fst :: "natprod \<Rightarrow> nat" where
-  "fst (pair (x, y)) = x"
+  "fst (pair x y) = x"
 
-value "fst (pair (3, 5))"
+value "fst (pair 3 5)"
 
 fun snd :: "natprod \<Rightarrow> nat" where
-  "snd (pair (x, y)) = y"
-
-fun fst' :: "nat * nat \<Rightarrow> nat" where
-  "fst' (x, y) = x"
-
-value "fst' (3, 5)"
-
-fun snd' :: "nat * nat \<Rightarrow> nat" where
-  "snd' (x, y) = y"
+  "snd (pair x y) = y"
 
 fun swap_pair :: "natprod \<Rightarrow> natprod" where
-  "swap_pair (pair (x, y)) = pair (y, x)"
+  "swap_pair (pair x y) = pair y x"
 
-fun swap_pair' :: "nat * nat \<Rightarrow> nat * nat" where
-  "swap_pair' (x, y) = (y, x)"
-
-theorem subjective_pairing': "\<forall> n m::nat. (n, m) = (fst'(n, m), snd'(n, m))" by simp
-
-(* theorem subjective_pairing: "\<forall> p::natprod. p = pair (fst p, snd p)" *)
-theorem subjective_pairing: "p = pair (fst p, snd p)"
-  apply (induction p)
-  apply (auto)
+theorem subjective_pairing': "pair n m = (pair (fst (pair n m)) (snd (pair n m)))"
+  apply simp
   done
 
-theorem snd_fst_is_swap: "(snd' p, fst' p) = swap_pair' p"
-  apply (induction p)
-  apply (simp)
+theorem subjective_pairing: "p = pair (fst p) (snd p)"
+  apply (cases p)
+  apply simp
   done
 
-theorem fst_swap_is_snd: "fst' (swap_pair' p) = snd' p"
-  apply (induction p)
-  apply (simp)
+theorem snd_fst_is_swap: "pair (snd p) (fst p) = swap_pair p"
+  apply (cases p)
+  apply simp
+  done
+
+theorem fst_swap_is_snd: "fst (swap_pair p) = snd p"
+  apply (cases p)
+  apply simp
   done
 
 no_notation Nil ("[]") and Cons (infixr "#" 65) and append (infixr "@" 65)
