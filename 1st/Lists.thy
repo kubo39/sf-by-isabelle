@@ -1,5 +1,5 @@
 theory Lists
-  imports Basics
+  imports Induction
 begin
 
 section \<open> Lists \<close>
