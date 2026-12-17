@@ -128,13 +128,13 @@ lemma test_rev2: "rev [] = []" by simp
 
 (* theorem app_length: "\<forall> xs ys::natlist. length (xs @ ys) = (length xs) + (length ys)" *)
 theorem app_length: "length (xs @ ys) = (length xs) + (length ys)"
-  apply (induct xs)
+  apply (induction xs)
    apply (simp_all)
   done
 
 (* theorem rev_length: "\<forall> xs::natlist. length (rev xs) = length xs" *)
 theorem rev_length: "length (rev xs) = length xs"
-  apply (induct xs)
+  apply (induction xs)
    apply (simp)
   apply (simp add: app_length)
   done
