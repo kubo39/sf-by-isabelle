@@ -2,7 +2,7 @@ theory Basics
   imports Main
 begin
 
-section {* Basics *}
+section \<open> Basics \<close>
 
 datatype day = monday | tuesday | wednesday |
   thursday | friday | saturday | sunday
@@ -27,12 +27,12 @@ fun negb :: "bool \<Rightarrow> bool" where
   "negb True = False"
 | "negb False = True"
 
-fun andb :: "bool \<Rightarrow> bool \<Rightarrow> bool" (infixr "&&" 65)
+fun andb :: "bool \<Rightarrow> bool \<Rightarrow> bool" (infixl "&&" 65)
   where
   "andb True b2 = b2"
 | "andb False _ = False"
 
-fun orb :: "bool \<Rightarrow> bool \<Rightarrow> bool" (infixr "||" 65)
+fun orb :: "bool \<Rightarrow> bool \<Rightarrow> bool" (infixl "||" 60)
   where
   "orb True _ = True"
 | "orb False b2 = b2"
@@ -157,49 +157,57 @@ lemma test_blt_nat3: "blt_nat (Suc (Suc (Suc 1))) (Suc 1) = False"
   apply (simp)
   done
 
-theorem plus_0_n: "\<forall> n::nat. 0 + n = n" by simp
-theorem plus_1_l: "\<forall> n::nat. 1 + n = Suc n" by simp
-theorem mult_0_l: "\<forall> n::nat. 0 * n = 0" by simp
+theorem plus_0_n: "plus 0 n = n" by simp
+theorem plus_1_l: "plus 1 n = Suc n" by simp
+theorem mult_0_l: "mult 0 n = 0" by simp
 
-theorem plus_id_example: "\<forall> n m::nat. n = m \<longrightarrow> n + n = m + m" by simp
-theorem plus_id_exercise: "\<forall> n m p::nat. n = m \<longrightarrow> m = p \<longrightarrow> n + m = m + p"
+theorem plus_id_example: "n = m \<Longrightarrow> plus n n = plus m m" by simp
+theorem plus_id_exercise: "n = m \<Longrightarrow> m = p \<Longrightarrow> plus n m = plus m p"
   apply (simp)
   done
 
-theorem mult_0_plus: "\<forall> n m::nat. (0 + n) * m = n * m" by simp
-theorem mult_S_1: "\<forall> n m::nat. m = Suc n \<longrightarrow> m * (1 + n) = m * m"
+theorem mult_0_plus: "mult (plus 0 n) m = mult n m" by simp
+theorem mult_S_1: "m = Suc n \<Longrightarrow> mult m (plus 1 n) = mult m m"
   apply (simp)
   done
 
-theorem plus_1_neq_0: "\<forall> n::nat. beq_nat (n + 1) 0 = False"
-  apply (simp)
+theorem plus_1_neq_0: "beq_nat (plus n 1) 0 = False"
+  apply (cases n)
+   apply simp
+  apply simp
   done
 
 (* theorem negb_involutive: "\<forall> b::bool. negb (negb b) = b" *)
 theorem negb_involutive: "negb (negb b) = b"
-  apply (induction b)
-   apply (simp_all)
+  apply (cases b)
+   apply simp
+  apply simp
   done
 
 theorem andb_commutative: "andb b c = andb c b"
-  apply (induction b)
-   apply (induction c)
-    apply (simp_all)
-  apply (induction c)
-   apply (simp_all)
+  apply (cases b)
+   apply (cases c)
+    apply simp
+  apply simp
+  apply (cases c)
+   apply simp
+  apply simp
   done
 
-theorem plus_1_neq_0': "\<forall> n::nat. beq_nat (n + 1) 0 = False"
+theorem plus_1_neq_0': "beq_nat (plus n 1) 0 = False"
+  apply (cases n)
+   apply simp
   apply (simp)
   done
 
-theorem andb_true_elim2: "\<forall> b c::bool. andb b c = True \<longrightarrow> c = True"
-  using andb.elims
-  apply (auto)
+theorem andb_true_elim2: "andb b c = True \<Longrightarrow> c = True"
+  apply (cases b)
+    apply simp_all
   done
 
-theorem zero_nbeq_plus_1: "\<forall> n::nat. beq_nat 0 (n + 1) = False"
-  apply (simp)
+theorem zero_nbeq_plus_1: "beq_nat 0 (plus n 1) = False"
+  apply (cases n)
+   apply simp_all
   done
 
 end
