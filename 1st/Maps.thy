@@ -2,7 +2,7 @@ theory Maps
   imports HOL.String
 begin
 
-section {* Identifiers *}
+section \<open> Identifiers \<close>
 
 definition beq_string :: "string \<Rightarrow> string \<Rightarrow> bool" where
   "beq_string x y = (if x = y then True else False)"

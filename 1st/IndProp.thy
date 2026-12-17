@@ -2,9 +2,9 @@ theory IndProp
   imports Logic
 begin
 
-section {* IndProp *}
+section \<open> IndProp \<close>
 
-subsection {* Inductively defined propositions *}
+subsection \<open> Inductively defined propositions \<close>
 
 inductive ev :: "nat \<Rightarrow> HOL.bool" where
   ev_0: "ev 0"
@@ -19,9 +19,9 @@ theorem ev_4: "ev (Suc (Suc (Suc (Suc 0))))"
 theorem ev_double: "\<forall> n. ev (double n)"
   oops
 
-subsection {* Using Evidence in Proofs *}
+subsection \<open> Using Evidence in Proofs \<close>
 
-subsubsection {* Inversion on Evidence *}
+subsubsection \<open> Inversion on Evidence \<close>
 
 theorem ev_minus2: "ev n \<Longrightarrow> ev (pred (pred n))"
   apply (induction rule: ev.induct)

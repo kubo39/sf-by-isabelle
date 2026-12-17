@@ -2,7 +2,7 @@ theory Tactics
   imports Poly
 begin
 
-section {* Tactics *}
+section \<open> Tactics \<close>
 
 (* theorem silly1: "\<forall> n m p q::nat. n = m \<longrightarrow> [n, p] = [n, q] \<longrightarrow> [n, p] = [m, q]" *)
 theorem silly1: "n = m \<longrightarrow> [n, p] = [n, q] \<longrightarrow> [n, p] = [m, q]"
@@ -17,7 +17,7 @@ theorem rev_exercise1: "xs = rev ys \<longrightarrow> ys = rev xs"
   apply (simp add: rev_involutive)
   done
 
-subsection {* The apply ... with ... Tactic *}
+subsection \<open> The apply ... with ... Tactic \<close>
 
 lemma trans_eq_example: "[a, b] = [c, d] \<longrightarrow> [c, d] = [e, f] \<longrightarrow> [a, b] = [e, f]"
   apply (simp)
@@ -31,7 +31,7 @@ lemma trans_eq_exercise: "m = minustwo p \<longrightarrow> n + q = m \<longright
   apply (simp)
   done
 
-subsection {* The inversion tactic *}
+subsection \<open> The inversion tactic \<close>
 
 theorem S_inversion: "\<forall> n m::nat. Suc n = Suc m \<longrightarrow> n = m"
   apply (simp)
@@ -57,7 +57,7 @@ theorem f_equal: "x = y \<longrightarrow> f x = f y"
   apply (simp)
   done
 
-subsection {* Using tactic on Hypotheses *}
+subsection \<open> Using tactic on Hypotheses \<close>
 
 theorem S_inj: "\<forall> n m::nat. beq_nat (Suc n) (Suc m) = b \<longrightarrow> beq_nat n m = b"
   apply (simp)
@@ -67,12 +67,12 @@ theorem plus_n_n_injective: "\<forall> n m::nat. n + n = m + m \<longrightarrow>
   apply (simp)
   done
 
-subsection {* Varying the induction Hypotheses *}
+subsection \<open> Varying the induction Hypotheses \<close>
 
 theorem beq_nat_true: "beq_nat n m = True \<longrightarrow> n = m"
   oops
 
-subsection {* Unfolding Definition *}
+subsection \<open> Unfolding Definition \<close>
 
 definition square ::"nat \<Rightarrow> nat" where
   "square n = n * n"
@@ -98,7 +98,7 @@ theorem silly_fact_2: "bar m + 1 = bar (m + 1) + 1"
    apply (simp_all)
   done
 
-subsection {* Using destruct on Compound Expressions *}
+subsection \<open> Using destruct on Compound Expressions \<close>
 
 definition sillyfun :: "nat \<Rightarrow> bool" where
   "sillyfun n = (if n = 3 then False else (if n = 5 then False else False))"

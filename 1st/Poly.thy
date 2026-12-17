@@ -2,7 +2,7 @@ theory Poly
   imports Lists
 begin 
 
-section {* Poly *}
+section \<open> Poly \<close>
 
 no_notation Nil ("[]") and Cons (infixr "#" 65) and app (infixr "@" 65)
 

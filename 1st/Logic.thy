@@ -2,13 +2,13 @@ theory Logic
   imports Tactics
 begin
 
-section {* Logic *}
+section \<open> Logic \<close>
 
 (* definition plus_fact where "2 + 2 = 4" *)
 
-subsection {* Logical Connectives *}
+subsection \<open> Logical Connectives \<close>
 
-subsubsection {* Conjunction *}
+subsubsection \<open> Conjunction \<close>
 
 lemma and_example: "3 + 4 = 7 \<and> (2::nat) * 2 = 4"
   apply (simp)
@@ -46,7 +46,7 @@ theorem and_assoc: "P \<and> (Q \<and> R) \<longrightarrow> (P \<and> Q) \<and> 
   apply (simp)
   done
 
-subsubsection {* Disjunction *}
+subsubsection \<open> Disjunction \<close>
 
 lemma or_example: "\<forall> n m :: nat. n = 0 \<or> m = 0 \<longrightarrow> n * m = 0"
   apply (simp)
@@ -69,7 +69,7 @@ theorem or_commut: "P \<or> Q \<longrightarrow> Q \<or> P"
   apply (simp)
   done
 
-subsubsection {* Falsehood and Negation *}
+subsubsection \<open> Falsehood and Negation \<close>
 
 theorem ex_falso_quodlibet: "HOL.False \<longrightarrow> P"
   apply (simp)
@@ -108,14 +108,14 @@ theorem not_true_is_false: "b \<noteq> True \<longrightarrow> b = False"
    apply (simp_all)
   done
 
-subsubsection {* Truth *}
+subsubsection \<open> Truth \<close>
 
 (* True is true. *)
 theorem True_is_true: "HOL.True"
   apply (simp)
   done
 
-subsubsection {* Logical Equivalance *}
+subsubsection \<open> Logical Equivalance \<close>
 
 definition iff :: "HOL.bool \<Rightarrow> HOL.bool \<Rightarrow> HOL.bool" where
    "iff P Q \<equiv> (P \<longrightarrow> Q) \<and> (Q \<longrightarrow> P)"
@@ -151,13 +151,13 @@ lemma or_assoc: "\<forall> P Q R. P \<or> (Q \<or> R) \<longleftrightarrow> (P \
   apply (simp)
   done
 
-subsubsection {* Existential Quantification*}
+subsubsection \<open> Existential Quantification\<close>
 
 lemma four_is_even: "\<exists> n::nat. n + n = 4"
   apply presburger
   done
 
-subsubsection {* Programming with Propisition *}
+subsubsection \<open> Programming with Propisition \<close>
 
 fun In :: "'a \<Rightarrow> 'a list \<Rightarrow> HOL.bool" where
   "In _ [] = HOL.False"

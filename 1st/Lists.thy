@@ -2,7 +2,7 @@ theory Lists
   imports Basics
 begin
 
-section {* Lists *}
+section \<open> Lists \<close>
 
 datatype natprod = pair "nat * nat"
 
@@ -113,7 +113,7 @@ lemma test_countoddmembers3: "countoddmembers [] = 0"
   apply (simp)
   done
 
-subsection {* inferences *}
+subsection \<open> inferences \<close>
 
 theorem nil_app: "\<forall> xs::natlist. [] @ xs = xs" by simp
 

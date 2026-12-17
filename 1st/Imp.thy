@@ -14,7 +14,7 @@ datatype bexp = BTrue |
                 BNot bexp |
                 BAnd bexp bexp
 
-section {* Evaluation *}
+section \<open> Evaluation \<close>
 
 fun aeval :: "aexp \<Rightarrow> nat" where
   "aeval (ANum n) = n"
@@ -34,7 +34,7 @@ fun beval :: "bexp \<Rightarrow> bool" where
 | "beval (BNot b1) = negb (beval b1)"
 | "beval (BAnd b1 b2) = andb (beval b1) (beval b2)"
 
-section {* Optimization *}
+section \<open> Optimization \<close>
 
 fun optimize_0plus :: "aexp \<Rightarrow> aexp" where
   "optimize_0plus (ANum n) = ANum n"
@@ -56,7 +56,7 @@ theorem optimize_0plus_sound: "aeval (optimize_0plus a) = aeval a"
        apply (simp)
   oops
 
-section {* Expression with variables *}
+section \<open> Expression with variables \<close>
 
 datatype aexpr = ANum nat |
                  AId string |
@@ -95,12 +95,12 @@ fun bval :: "state \<Rightarrow> bexpr \<Rightarrow> bool" where
 
 value "aval (\<lambda> x. 0) (APlus (ANum 3) (AId ''v''))"
 
-subsection {* Notation *}
+subsection \<open> Notation \<close>
 
 definition bool_to_bexpr :: "Basics.bool \<Rightarrow> bexpr" where
   "bool_to_bexpr b = (if b = True then BTrue else BFalse)"
 
-section {* Command *}
+section \<open> Command \<close>
 
 datatype com = CSkip ("SKIP") |
                CAss string aexpr ("_ ::= _" [1000, 61] 61) |
