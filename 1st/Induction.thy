@@ -64,7 +64,10 @@ lemma double_plus: "double n = plus n n"
   done
 
 theorem evenb_S: "evenb (Suc n) = negb (evenb n)"
-  oops
+  apply (induction n)
+   apply simp
+  apply (simp add: negb_involutive)
+  done
 
   text \<open>
 destruct_induction:
@@ -96,5 +99,35 @@ proof -
   have H: "plus 0 n = n" by simp
   show ?thesis by (subst H) (rule refl)
 qed
+
+(* firsttry works in Isabelle! *)
+theorem plus_rearrange_firsttry: "plus (plus n m) (plus p q) = plus (plus m n) (plus p q)"
+  apply (simp add: plus_comm)
+  done
+
+theorem plus_rearrange: "plus (plus n m) (plus p q) = plus (plus m n) (plus p q)"
+  apply (subgoal_tac "plus n m = plus m n")
+   apply simp
+  apply (simp add: plus_comm)
+  done
+
+subsection \<open> formal verification vs. unformal verification \<close>
+
+theorem plus_assoc': "plus n (plus m p) = plus (plus n m) p"
+  apply (induction n)
+   apply simp
+  apply simp
+  done
+
+subsection \<open> kadai \<close>
+
+theorem plus_swap: "plus n (plus m p) = plus m (plus n p)"
+  apply (subst plus_assoc [of n m p])
+  apply (subgoal_tac "plus n m = plus m n")  (* assert(H: n + m = m + n) *)
+   apply simp                                (* rewrite \<rightarrow> H *)
+   apply (subst plus_assoc [of m n p])
+   apply (rule refl)
+  apply (rule plus_comm)
+  done
 
 end
