@@ -37,17 +37,18 @@ lemma test_length1: "length (1 # 2 # 3 # []) = 3" by simp
 
 theorem app_nil_r: "xs @ [] = xs"
   apply (induction xs)
-   apply (auto)
+   apply simp
+  apply simp
   done
 
 theorem app_assoc: "xs @ m @ n = (xs @ m) @ n"
   apply (induction xs)
-   apply (auto)
+   apply simp_all
   done
 
 theorem app_length: "length (xs @ ys) = length xs + length ys"
   apply (induction xs)
-   apply (auto)
+   apply simp_all
   done
 
 theorem rev_app_distr: "rev (xs @ ys) = rev ys @ rev xs"
@@ -58,7 +59,7 @@ theorem rev_app_distr: "rev (xs @ ys) = rev ys @ rev xs"
 
 theorem rev_involutive: "rev (rev xs) = xs"
   apply (induction xs)
-   apply (auto)
+   apply simp
   apply (simp add: rev_app_distr)
   done
 
@@ -75,6 +76,8 @@ fun combine :: "'a list \<Rightarrow> 'b list \<Rightarrow> ('a * 'b) list" wher
 | "combine (x # xs) (y # ys) = (x, y) # (combine xs ys)"
 
 value "combine ((1::nat) # 2 # []) ((True::bool) # False # [])"
+
+subsection \<open> function as data \<close>
 
 fun split :: "('a * 'b) list \<Rightarrow> ('a list) * ('b list)" where
   "split [] = ([], [])"
