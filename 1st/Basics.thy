@@ -65,6 +65,39 @@ lemma test_andb32: "andb3 False True True = False" by simp
 lemma test_andb33: "andb3 True False True = False" by simp
 lemma test_andb34: "andb3 True True False = False" by simp
 
+subsection \<open> new type \<close>
+
+datatype rgb = red | green | blue
+
+datatype color = black | white | primary rgb
+
+fun monochrome :: "color \<Rightarrow> bool" where
+  "monochrome black = True"
+| "monochrome white = True"
+| "monochrome (primary p)  = False"
+
+fun isred :: "color \<Rightarrow> bool" where
+  "isred black = False"
+| "isred white = False"
+| "isred (primary red) = True"
+| "isred (primary _) = False"
+
+subsection \<open> Tuples \<close>
+
+datatype bit = B0 | B1
+
+datatype nybble = bits bit bit bit bit
+
+value "bits B1 B0 B1 B0" (* :: "nybble" *)
+
+fun all_zero :: "nybble \<Rightarrow> bool" where
+  "all_zero (bits B0 B0 B0 B0) = True"
+| "all_zero _ = False"
+
+value "all_zero (bits B1 B0 B1 B0)" (* bool.False :: "Basics.bool" *)
+value "all_zero (bits B0 B0 B0 B0)" (* bool.True :: "Basics.bool" *)
+
+subsection \<open> numeric \<close>
 
 fun pred :: "nat \<Rightarrow> nat" where
   "pred 0 = 0"
