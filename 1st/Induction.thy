@@ -17,39 +17,22 @@ theorem plus_n_O_secondtry: "n = plus n 0"
   oops
 
 theorem plus_n_O: "n = plus n 0"
-  apply (induction n)
-   apply simp
-  apply simp
-  done
+  by (induction n) (simp_all)
 
 theorem minus_diag: "minus n n = 0"
-  apply (induction n)
-   apply simp_all
-  done
+  by (induction n) (simp_all)
 
 theorem mult_0_r: "mult n 0 = 0"
-  apply (induction n)
-   apply simp
-  apply simp
-  done
+  by (induction n) (simp_all)
 
 theorem plus_n_Sm: "Suc (plus n m) = plus n (Suc m)"
-  apply (induction n)
-   apply simp
-  apply simp
-  done
+  by (induction n) (simp_all)
 
 theorem plus_comm: "plus n m = plus m n"
-  apply (induction n)
-   apply (simp add: plus_n_O)
-  apply (simp add: plus_n_Sm)
-  done
+  by (induction n) (simp_all add: plus_n_O plus_n_Sm)
 
 theorem plus_assoc: "plus n (plus m p) = plus (plus n m) p"
-  apply (induction n)
-   apply simp
-  apply simp
-  done
+  by (induction n) (simp_all)
 
 fun double :: "nat \<Rightarrow> nat" where
   "double 0 = 0"
@@ -58,16 +41,10 @@ fun double :: "nat \<Rightarrow> nat" where
 value "double 2" (* 4::nat *)
 
 lemma double_plus: "double n = plus n n"
-  apply (induction n)
-   apply simp
-  apply (simp add: plus_n_Sm)
-  done
+  by (induction n) (simp_all add: plus_n_Sm)
 
 theorem evenb_S: "evenb (Suc n) = negb (evenb n)"
-  apply (induction n)
-   apply simp
-  apply (simp add: negb_involutive)
-  done
+  by (induction n) (simp_all add: negb_involutive)
 
   text \<open>
 destruct_induction:
@@ -87,14 +64,6 @@ Induction hypothesis: n = plus n 0.
 subsection \<open> Assert \<close>
 
 theorem mult_O_plus': "mult (plus 0 n) m = mult n m"
-  apply (subgoal_tac "plus 0 n = n")
-   apply simp (* for mult_O_plus' *)
-  apply simp
-  done
-
-(* Isar: *)
-
-theorem mult_O_plus'_isar: "mult (plus 0 n) m = mult n m"
 proof -
   have H: "plus 0 n = n" by simp
   show ?thesis by (subst H) (rule refl)
@@ -102,32 +71,27 @@ qed
 
 (* firsttry works in Isabelle! *)
 theorem plus_rearrange_firsttry: "plus (plus n m) (plus p q) = plus (plus m n) (plus p q)"
-  apply (simp add: plus_comm)
-  done
+  by (simp add: plus_comm)
 
 theorem plus_rearrange: "plus (plus n m) (plus p q) = plus (plus m n) (plus p q)"
-  apply (subgoal_tac "plus n m = plus m n")
-   apply simp
-  apply (simp add: plus_comm)
-  done
+proof -
+  have H: "plus n m = plus m n" by (simp add: plus_comm)
+  show ?thesis by (subst H) (rule refl)
+qed
 
 subsection \<open> formal verification vs. unformal verification \<close>
 
 theorem plus_assoc': "plus n (plus m p) = plus (plus n m) p"
-  apply (induction n)
-   apply simp
-  apply simp
-  done
+  by (induction n) (simp_all)
 
 subsection \<open> kadai \<close>
 
 theorem plus_swap: "plus n (plus m p) = plus m (plus n p)"
-  apply (subst plus_assoc [of n m p])
-  apply (subgoal_tac "plus n m = plus m n")  (* assert(H: n + m = m + n) *)
-   apply simp                                (* rewrite \<rightarrow> H *)
-   apply (subst plus_assoc [of m n p])
-   apply (rule refl)
-  apply (rule plus_comm)
-  done
+proof -
+  have "plus n (plus m p) = plus (plus n m) p" by (rule plus_assoc [of n m p])
+  also have "plus (plus n m) p = plus (plus m n) p" by (simp add: plus_comm)
+  also have "plus (plus m n) p  = plus m (plus n p)" by (rule plus_assoc [symmetric])
+  finally show ?thesis .
+qed
 
 end
