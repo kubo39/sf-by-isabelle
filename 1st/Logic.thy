@@ -4,158 +4,134 @@ begin
 
 section \<open> Logic \<close>
 
-(* definition plus_fact where "2 + 2 = 4" *)
+definition plus_fact :: HOL.bool where
+  "plus_fact = (2 + 2 = (4::nat))"
+
+definition is_three :: "nat \<Rightarrow> HOL.bool" where
+  "is_three n = (n = 3)"
+
+definition injective :: "('a \<Rightarrow> 'b) \<Rightarrow> HOL.bool" where
+  "injective f = (\<forall> x y. f x = f y \<longrightarrow> x = y)"
+
+lemma succ_inj: "injective Suc"
+  by (simp add: injective_def)
 
 subsection \<open> Logical Connectives \<close>
 
 subsubsection \<open> Conjunction \<close>
 
 lemma and_example: "3 + 4 = 7 \<and> (2::nat) * 2 = 4"
-  apply (simp)
-  done
+  by simp
 
-lemma and_intro: "A \<longrightarrow> B \<longrightarrow> A \<and> B"
-  apply (simp)
-  done
+lemma and_intro: "A \<Longrightarrow> B \<Longrightarrow> A \<and> B"
+  by simp
 
-lemma and_exercise: "\<forall> n m::nat. n + m = 0 \<longrightarrow> n = 0 \<and> m = 0"
-  apply (simp)
-  done
+lemma and_exercise: "(n::nat) + m = 0 \<Longrightarrow> n = 0 \<and> m = 0"
+  by simp
 
-lemma and_example2: "\<forall> n m::nat. n = 0 \<and> m = 0 \<longrightarrow> n + m = 0"
-  apply (simp)
-  done
+lemma and_example2: "(n::nat) = 0 \<and> m = 0 \<Longrightarrow> n + m = 0"
+  by simp
 
-lemma and_example3: "\<forall> n m::nat. n + m = 0 \<longrightarrow> n * m = 0"
-  apply (simp)
-  done
+lemma and_example3: "(n::nat) + m = 0 \<Longrightarrow> n * m = 0"
+  by simp
 
-lemma proj1: "P \<and> Q \<longrightarrow> P"
-  apply (simp)
-  done
+lemma proj1: "P \<and> Q \<Longrightarrow> P"
+  by simp
 
-lemma proj2: "P \<and> Q \<longrightarrow> Q"
-  apply (simp)
-  done
+lemma proj2: "P \<and> Q \<Longrightarrow> Q"
+  by simp
 
-theorem and_commut: "P \<and> Q \<longrightarrow> Q \<and> P"
-  apply (simp)
-  done
+theorem and_commut: "P \<and> Q \<Longrightarrow> Q \<and> P"
+  by simp
 
-theorem and_assoc: "P \<and> (Q \<and> R) \<longrightarrow> (P \<and> Q) \<and> R"
-  apply (simp)
-  done
+theorem and_assoc: "P \<and> (Q \<and> R) \<Longrightarrow> (P \<and> Q) \<and> R"
+  by simp
 
 subsubsection \<open> Disjunction \<close>
 
-lemma or_example: "\<forall> n m :: nat. n = 0 \<or> m = 0 \<longrightarrow> n * m = 0"
-  apply (simp)
-  done
+lemma or_example: "(n::nat) = 0 \<or> m = 0 \<Longrightarrow> n * m = 0"
+  by simp
 
-lemma or_intro: "A \<longrightarrow> A \<or> B"
-  apply (simp)
-  done
+lemma or_intro: "A \<Longrightarrow> A \<or> B"
+  by simp
 
 lemma zero_or_succ: "n = 0 \<or> n = Suc (pred n)"
-  apply (induction n)
-   apply (simp_all)
-  done
+  by (induction n) (simp_all)
 
-lemma mult_eq_0: "\<forall> n m::nat. n * m = 0 \<longrightarrow> n = 0 \<or> m = 0"
-  apply (simp)
-  done
+lemma mult_eq_0: "(n::nat) * m = 0 \<Longrightarrow> n = 0 \<or> m = 0"
+  by simp
 
-theorem or_commut: "P \<or> Q \<longrightarrow> Q \<or> P"
-  apply (simp)
-  done
+theorem or_commut: "P \<or> Q \<Longrightarrow> Q \<or> P"
+  by auto
 
 subsubsection \<open> Falsehood and Negation \<close>
 
-theorem ex_falso_quodlibet: "HOL.False \<longrightarrow> P"
-  apply (simp)
-  done
+theorem ex_falso_quodlibet: "HOL.False \<Longrightarrow> P"
+  by simp
 
-theorem not_implies_our_not: "\<forall> P. \<not>P \<longrightarrow> (\<forall> Q. P \<longrightarrow> Q)"
-  apply (simp)
-  done
+theorem not_implies_our_not: "\<not>P \<Longrightarrow> P \<Longrightarrow> Q"
+  by simp
 
-(* theorem zero_not_one: "\<not> (0 = 1)" *)
+theorem zero_not_one: "\<not> ((0::nat) = 1)"
+  by simp
 
-(* theorem zero_not_one': "0 \<noteq> 1" *)
+theorem zero_not_one': "(0::nat) \<noteq> 1"
+  by simp
 
 theorem not_False: "\<not> HOL.False"
-  apply (simp)
-  done
+  by simp
 
-theorem contradiction_implies_anything: "(P \<and> \<not>P) \<longrightarrow> Q"
-  apply (simp)
-  done
+theorem contradiction_implies_anything: "(P \<and> \<not>P) \<Longrightarrow> Q"
+  by simp
 
-theorem double_neg: "P \<longrightarrow> \<not>\<not>P"
-  apply (simp)
-  done
+theorem double_neg: "P \<Longrightarrow> \<not>\<not>P"
+  by simp
 
-theorem contrapositive: "(P \<longrightarrow> Q) \<longrightarrow> (\<not>Q \<longrightarrow> \<not>P)"
-  apply (auto)
-  done
+theorem contrapositive: "(P \<Longrightarrow> Q) \<Longrightarrow> (\<not>Q \<Longrightarrow> \<not>P)"
+  by auto
 
 theorem not_both_true_and_false: "\<not>(P \<and> \<not>P)"
-  apply (simp)
-  done
+  by simp
 
-theorem not_true_is_false: "b \<noteq> True \<longrightarrow> b = False"
-  apply (cases b)
-   apply (simp_all)
-  done
+theorem not_true_is_false: "b \<noteq> True \<Longrightarrow> b = False"
+  by (cases b) simp_all
 
 subsubsection \<open> Truth \<close>
 
 (* True is true. *)
 theorem True_is_true: "HOL.True"
-  apply (simp)
-  done
+  by simp
 
 subsubsection \<open> Logical Equivalance \<close>
 
 definition iff :: "HOL.bool \<Rightarrow> HOL.bool \<Rightarrow> HOL.bool" where
    "iff P Q \<equiv> (P \<longrightarrow> Q) \<and> (Q \<longrightarrow> P)"
 
-theorem iff_sym: "\<forall> P Q. iff P Q \<longrightarrow> iff Q P"
-  unfolding iff_def
-  apply (simp)
-  done
+theorem iff_sym: "iff P Q \<Longrightarrow> iff Q P"
+  by (simp add: iff_def)
 
 lemma not_true_iff_false: "b \<noteq> bool.True \<longleftrightarrow> b = bool.False"
-  apply (cases b)
-   apply (simp_all)
-  done
+  by (cases b) simp_all
 
-theorem iff_refl: "\<forall> P. P \<longleftrightarrow> P"
-  apply (simp)
-  done
+theorem iff_refl: "P \<longleftrightarrow> P"
+  by simp
 
-theorem iff_trans: "\<forall> P Q R. (P \<longleftrightarrow> Q) \<longrightarrow> (Q \<longleftrightarrow> R) \<longrightarrow> (P \<longleftrightarrow> R)"
-  apply (simp)
-  done
+theorem iff_trans: "P \<longleftrightarrow> Q \<Longrightarrow> Q \<longleftrightarrow> R \<Longrightarrow> P \<longleftrightarrow> R"
+  by simp
 
-theorem or_distributes_over_and: "\<forall> P Q R. P \<or> (Q \<and> R) \<longleftrightarrow> (P \<or> Q) \<and> (P \<or> R)"
-  using [[simp_trace]]
-  apply (auto)
-  done
+theorem or_distributes_over_and: "P \<or> (Q \<and> R) \<longleftrightarrow> (P \<or> Q) \<and> (P \<or> R)"
+  by auto
 
-lemma mult_0: "\<forall> n m::nat. n * m = 0 \<longleftrightarrow> n = 0 \<or> m = 0"
-  apply (simp)
-  done
+lemma mult_0: "(n::nat) * m = 0 \<longleftrightarrow> n = 0 \<or> m = 0"
+  by simp
 
-lemma or_assoc: "\<forall> P Q R. P \<or> (Q \<or> R) \<longleftrightarrow> (P \<or> Q) \<or> R"
-  apply (simp)
-  done
+lemma or_assoc: "P \<or> (Q \<or> R) \<longleftrightarrow> (P \<or> Q) \<or> R"
+  by simp
 
 subsubsection \<open> Existential Quantification\<close>
 
-lemma four_is_even: "\<exists> n::nat. n + n = 4"
-  apply presburger
-  done
+lemma four_is_even: "\<exists> n::nat. 4 = n + n"
+  by presburger
 
 subsubsection \<open> Programming with Propisition \<close>
 
@@ -164,25 +140,18 @@ fun In :: "'a \<Rightarrow> 'a list \<Rightarrow> HOL.bool" where
 | "In a (x # xs) = (x = a \<or> In a xs)"
 
 lemma In_example_1: "In 4 (1 # 2 # 3 # 4 # 5 # [])"
-  apply (simp)
-  done
+  by simp
 
-lemma In_example_2: "\<forall> n. In n (2 # 4 # []) \<longrightarrow> (\<exists> n'. n = 2 * n')"
-  oops
+lemma In_example_2: "In (n::nat) (2 # 4 # []) \<Longrightarrow> (\<exists> n'. n = 2 * n')"
+  by auto
 
-lemma In_map: "In a xs \<longrightarrow> In (f a) (map f xs)"
-  apply (induction xs)
-   apply (simp_all)
-  done
+lemma In_map: "In a xs \<Longrightarrow> In (f a) (map f xs)"
+  by (induction xs) auto
 
-lemma In_map_iff: "In y (map f xs) \<longleftrightarrow> exists x f x = y \<and> In a xs"
-  apply (induction xs)
-   apply (simp)
-  oops
+lemma In_map_iff: "In y (map f xs) \<longleftrightarrow> (\<exists> x. f x = y \<and> In x xs)"
+  by (induction xs) auto
 
-lemma In_app_iff: "In a (xs @ ys) \<longrightarrow> In a xs \<or> In a ys"
-  apply (induction xs)
-   apply (simp_all)
-  done
+lemma In_app_iff: "In a (xs @ ys) \<longleftrightarrow> In a xs \<or> In a ys"
+  by (induction xs) auto
 
 end
