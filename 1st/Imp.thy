@@ -23,7 +23,7 @@ fun aeval :: "aexp \<Rightarrow> nat" where
 | "aeval (AMult a1 a2) = (aeval a1) * (aeval a2)"
 
 lemma test_aeval: "aeval (APlus (ANum 2) (ANum 2)) = 4"
-  by simp
+  by eval
 
 fun beval :: "bexp \<Rightarrow> bool" where
   "beval BTrue = True"
@@ -72,22 +72,22 @@ datatype bexpr = BTrue |
 
 type_synonym state = "string \<Rightarrow> nat"
 
-fun aval :: "state \<Rightarrow> aexpr \<Rightarrow> nat" where
-  "aval _ (ANum n) = n"
-| "aval st (AId x) = st x"
-| "aval st (APlus a1 a2) = (aval st a1) + (aval st a2)"
-| "aval st (AMinus a1 a2) = (aval st a1) - (aval st a2)"
-| "aval st (AMult a1 a2) = (aval st a1) * (aval st a2)"
+fun aeval' :: "state \<Rightarrow> aexpr \<Rightarrow> nat" where
+  "aeval' _ (ANum n) = n"
+| "aeval' st (AId x) = st x"
+| "aeval' st (APlus a1 a2) = (aeval' st a1) + (aeval' st a2)"
+| "aeval' st (AMinus a1 a2) = (aeval' st a1) - (aeval' st a2)"
+| "aeval' st (AMult a1 a2) = (aeval' st a1) * (aeval' st a2)"
 
-fun bval :: "state \<Rightarrow> bexpr \<Rightarrow> bool" where
-  "bval _ BTrue = True"
-| "bval _ BFalse = False"
-| "bval st (BEq a1 a2) = beq_nat (aval st a1) (aval st a2)"
-| "bval st (BLe a1 a2) = leb (aval st a1) (aval st a2)"
-| "bval st (BNot b1) = negb (bval st b1)"
-| "bval st (BAnd b1 b2) = andb (bval st b1) (bval st b2)"
+fun beval' :: "state \<Rightarrow> bexpr \<Rightarrow> bool" where
+  "beval' _ BTrue = True"
+| "beval' _ BFalse = False"
+| "beval' st (BEq a1 a2) = beq_nat (aeval' st a1) (aeval' st a2)"
+| "beval' st (BLe a1 a2) = leb (aeval' st a1) (aeval' st a2)"
+| "beval' st (BNot b1) = negb (beval' st b1)"
+| "beval' st (BAnd b1 b2) = andb (beval' st b1) (beval' st b2)"
 
-value "aval (\<lambda> x. 0) (APlus (ANum 3) (AId ''v''))"
+lemma "aeval' (\<lambda> x. 0) (APlus (ANum 3) (AId ''v'')) = 3" by eval
 
 subsection \<open> Notation \<close>
 
