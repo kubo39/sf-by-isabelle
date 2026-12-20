@@ -123,4 +123,25 @@ definition subtract_slowly_body :: com where
      X ::= AMinus (AId X) (ANum 1)
 "
 
+definition subtract_slowly :: com where
+  "subtract_slowly =
+    WHILE BNot (BEq (AId X) (ANum 0)) DO (
+      subtract_slowly_body
+    ) END
+"
+
+definition subtract_3_from_5_slowly :: com where
+  "subtract_3_from_5_slowly =
+    X ::= ANum 3;;
+    Z ::= ANum 5;;
+    subtract_slowly
+"
+
+definition loop :: com where
+  "loop =
+    WHILE BTrue DO
+      SKIP
+    END
+"
+
 end
