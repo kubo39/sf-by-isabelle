@@ -144,4 +144,8 @@ definition loop :: com where
     END
 "
 
+section \<open> evaluation of commands \<close>
+
+
+
 end
