@@ -54,4 +54,35 @@ proof -
   then show ?thesis by cases
 qed
 
+
+section \<open> Case Study: Regular Expression \<close>
+
+datatype 'T reg_exp =
+  EmptySet
+  | EmptyStr
+  | Char 'T
+  | App "'T reg_exp" "'T reg_exp"
+  | Union "'T reg_exp" "'T reg_exp"
+  | Star "'T reg_exp"
+
+inductive exp_match :: "'T list \<Rightarrow> 'T reg_exp \<Rightarrow> HOL.bool" (infix "=~" 50)
+  where
+  MEmpty: "[] =~ EmptyStr"
+| MChar: "x # [] =~ Char x"
+| MApp: "s1 =~ re1 \<Longrightarrow> s2 =~ re2 \<Longrightarrow> (s1 @ s2) =~ App re1 re2"
+| MUnionL: "s1 =~ re1 \<Longrightarrow> s1 =~ Union re1 re2"
+| MUnionR: "s2 =~ re2 \<Longrightarrow> s2 =~ Union re1 re2"
+| MStar0: "[] =~ Star re"
+| MStarApp: "s1 =~ re \<Longrightarrow> s2 =~ Star re \<Longrightarrow> (s1 @ s2) =~ Star re"
+
+lemma reg_exp_ex1: "(1 # []) =~ Char 1"
+  by (rule MChar)
+
+lemma reg_exp_ex2: "1 # 2 # [] =~ (App (Char 1) (Char 2))"
+proof -
+  have "(1 # []) @ (2 # []) =~ (App (Char 1) (Char 2))"
+    by (rule MApp) (rule MChar)+
+  then show ?thesis by simp
+qed
+
 end
