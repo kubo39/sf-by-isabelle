@@ -20,19 +20,16 @@ subsection \<open> Using Evidence in Proofs \<close>
 
 subsubsection \<open> Inversion on Evidence \<close>
 
-text \<open>
-(* Isabelle-ish *)
-theorem ev_minus2: "ev n \<Longrightarrow> ev (pred (pred n))"
-  by (erule ev.cases) (auto intro: ev.intros)
-\<close>
+theorem ev_inversion:
+  assumes E: "ev n"
+  shows "n = 0 \<or> (\<exists> n'. n = Suc (Suc n') \<and> ev n')"
+  using E by cases (auto intro: ev.intros)
 
-(* Isar *)
 theorem ev_minus2:
   assumes E: "ev n"
   shows "ev (pred (pred n))"
   using E by cases (auto intro: ev.intros)
 
-(* Use inductive_cases *)
 inductive_cases evSS_elim: "ev (Suc (Suc n))"
 
 theorem evSS_ev:
