@@ -16,8 +16,13 @@ theorem ev_4: "ev (Suc (Suc (Suc (Suc 0))))"
   apply (rule ev_0)
   done
 
-theorem ev_double: "\<forall> n. ev (double n)"
-  oops
+theorem ev_double: "ev (double n)"
+  apply (induction n)
+   apply (simp add: ev_0)
+  apply simp
+  apply (rule ev_SS)
+  apply assumption
+  done
 
 subsection \<open> Using Evidence in Proofs \<close>
 
