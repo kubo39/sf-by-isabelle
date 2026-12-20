@@ -23,8 +23,7 @@ fun aeval :: "aexp \<Rightarrow> nat" where
 | "aeval (AMult a1 a2) = (aeval a1) * (aeval a2)"
 
 lemma test_aeval: "aeval (APlus (ANum 2) (ANum 2)) = 4"
-  apply (simp)
-  done
+  by simp
 
 fun beval :: "bexp \<Rightarrow> bool" where
   "beval BTrue = True"
@@ -44,17 +43,12 @@ fun optimize_0plus :: "aexp \<Rightarrow> aexp" where
 | "optimize_0plus (AMult e1 e2) = AMult (optimize_0plus e1) (optimize_0plus e2)"
 
 lemma test_optimize_0plus:
-  "(beval (BEq (optimize_0plus (APlus (ANum (Suc 1)) (APlus (ANum 0) (APlus (ANum 0) (ANum 1)))))
-           (APlus (ANum (Suc 1)) (ANum 1)))) = True"
-  apply (simp)
-  done
+  "(beval (BEq (optimize_0plus (APlus (ANum 2) (APlus (ANum 0) (APlus (ANum 0) (ANum 1)))))
+           (APlus (ANum 2) (ANum 1)))) = True"
+  by eval
 
 theorem optimize_0plus_sound: "aeval (optimize_0plus a) = aeval a"
-  apply (induction a)
-     apply (simp) (* ANum *)
-    apply (cases a) (* APlus *)
-       apply (simp)
-  oops
+  by (induction rule: optimize_0plus.induct) auto
 
 section \<open> Expression with variables \<close>
 
@@ -106,12 +100,11 @@ datatype com = CSkip ("SKIP") |
                CAss string aexpr ("_ ::= _" [1000, 61] 61) |
                CSeq com com ("_;;/ _" [60, 61] 60) |
                CIf bexpr com com ("(IFB _/ THEN _/ ELSE _/ FI)" [0, 0, 61] 60) |
-               CWhile bexpr com com ("(WHILE _/ DO _/ END)" [0, 61] 61)
+               CWhile bexpr com ("(WHILE _/ DO _/ END)" [0, 61] 61)
 
 value "SKIP"
 value "IFB BTrue THEN SKIP ELSE SKIP FI"
 
-(*
 definition fact_in_isabelle :: com where
  "fact_in_isabelle =
     Z ::= AId X;;
@@ -121,7 +114,6 @@ definition fact_in_isabelle :: com where
       Z ::= AMinus (AId Z) (ANum 1)
     ) END
 "
-*)
 
 definition plus2 :: com where "plus2 = X ::= (APlus (AId X) (ANum 2))"
 definition XtimesYinZ :: com where "XtimesYinZ = Z ::= (AMult (AId X) (AId Y))"
