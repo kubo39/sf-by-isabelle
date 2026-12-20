@@ -85,4 +85,10 @@ proof -
   then show ?thesis by simp
 qed
 
+lemma reg_exp_ex3: "\<not> ((1 # 2 # []) =~ Char 1)"
+proof
+  assume "1 # 2 # [] =~ (Char 1)"
+  then show HOL.False by cases
+qed
+
 end
