@@ -29,18 +29,35 @@ subsection \<open> Using Evidence in Proofs \<close>
 subsubsection \<open> Inversion on Evidence \<close>
 
 theorem ev_minus2: "ev n \<Longrightarrow> ev (pred (pred n))"
-  apply (induction rule: ev.induct)
-   apply (simp_all add: ev_0)
+  apply (erule ev.cases)
+   apply (simp)
+   apply (rule ev_0)
+  apply simp
   done
 
-(*
-inductive_set even :: "nat set" where
-  zero[intro!]: "0 \<in> even"
-| step[intro!]: "n \<in> even \<Longrightarrow> Suc (Suc n) \<in> even"
+(* Isabelle-ish *)
+theorem ev_minus2_isabelle: "ev n \<Longrightarrow> ev (pred (pred n))"
+  by (erule ev.cases) (auto intro: ev.intros)
 
-inductive_cases Suc_Suc_cases [elim!]: "Suc (Suc n) \<in> even"
-*)
+(* Isar *)
+theorem ev_minus2_isar:
+  assumes E: "ev n"
+  shows "ev (pred (pred n))"
+  using E by cases (auto intro: ev.intros)
 
-(* theorem ev_minus2: "\<forall> n. n \<in> even \<longrightarrow> (pred (pred n)) \<in> even" *)
+theorem evSS_ev: "ev (Suc (Suc n)) \<Longrightarrow> ev n"
+  by (erule ev.cases) auto
+
+(* Isar *)
+theorem evSS_ev_isar:
+  assumes E: "ev (Suc (Suc n))"
+  shows "ev n"
+  using E by cases auto
+
+(* Use inductive_cases *)
+inductive_cases evSS_elim: "ev (Suc (Suc n))"
+
+theorem evSS_ev_ic: "ev (Suc (Suc n)) \<Longrightarrow> ev n"
+  by (erule evSS_elim)
 
 end
