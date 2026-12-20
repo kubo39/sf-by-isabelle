@@ -37,4 +37,21 @@ theorem evSS_ev:
   shows "ev n"
   using E by (rule evSS_elim)
 
+
+theorem one_not_even: "\<not> ev 1"
+proof
+  assume "ev 1" (* negation introduction *)
+  then show HOL.False by cases auto
+qed
+
+theorem ev5_nonsense:
+  assumes E: "ev 5"
+  shows "2 + 2 = (9::nat)"
+proof -
+  have "ev (Suc (Suc (Suc (Suc (Suc 0)))))" using E by (simp add: eval_nat_numeral)
+  then have "ev (Suc (Suc (Suc 0)))" by (rule evSS_ev)
+  then have "ev (Suc 0)" by (rule evSS_ev)
+  then show ?thesis by cases
+qed
+
 end
