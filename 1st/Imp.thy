@@ -155,4 +155,21 @@ inductive ceval :: "com \<Rightarrow> state \<Rightarrow> state \<Rightarrow> HO
 | E_WhileFalse: "beval' st b = False \<Longrightarrow> ceval (WHILE b DO c END) st st"
 | E_WhileTrue: "beval' st b = True \<Longrightarrow> ceval c st st' \<Longrightarrow> ceval (WHILE b DO c END) st' st'' \<Longrightarrow> ceval (WHILE b DO c END) st st''"
 
+lemma ceval_example1:
+  "ceval (X ::= ANum 2;;
+          (TEST BLe (AId X) (ANum 1) THEN Y ::= ANum 3 ELSE Z ::= ANum 4 FI))
+         (\<lambda>_. 0) ((\<lambda>_. 0)(X := 2, Z := 4))"
+proof (rule E_Seq)
+  show "ceval (X ::= ANum 2) (\<lambda>_. 0) ((\<lambda>_. 0)(X := 2))"
+    by (rule E_Ass) simp
+  show "ceval (TEST BLe (AId X) (ANum 1) THEN Y ::= ANum 3 ELSE Z ::= ANum 4 FI)
+          ((\<lambda>_. 0)(X := 2)) ((\<lambda>_. 0)(X := 2, Z := 4))"
+  proof (rule E_IfFalse)
+    show "beval' ((\<lambda>_. 0)(X := 2)) (BLe (AId X) (ANum 1)) = False"
+      by eval
+    show "ceval (Z ::= ANum 4) ((\<lambda>_. 0)(X := 2)) ((\<lambda>_. 0)(X := 2, Z := 4))"
+      by (rule E_Ass) simp
+  qed
+qed
+
 end
