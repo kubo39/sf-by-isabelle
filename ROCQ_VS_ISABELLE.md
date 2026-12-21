@@ -9,3 +9,4 @@
 - `inversion`：Isabelle の `cases` は等式を残すので、`destruct` と `inversion` の区別はほぼなくなる。定型の inversion は `inductive_cases` で補題にしておける。
 - 自動化の強さ：`simp` は交換則のようなループしそうな規則も順序付きで扱える。そのため、Rocq では `assert` が必要だった `plus_rearrange` が、`firsttry` のまま通った。
 - テスト：Rocq の `Example ... reflexivity` には `by eval`（実際に実行）が対応する。
+- Rocq の定理は証明項（命題が型、証明がその値）。Isabelle の定理は証明済みの事実で、証明の中身は持たない。
