@@ -99,11 +99,11 @@ section \<open> Command \<close>
 datatype com = CSkip ("SKIP") |
                CAss string aexpr ("_ ::= _" [1000, 61] 61) |
                CSeq com com ("_;;/ _" [60, 61] 60) |
-               CIf bexpr com com ("(IFB _/ THEN _/ ELSE _/ FI)" [0, 0, 61] 60) |
+               CIf bexpr com com ("(TEST _/ THEN _/ ELSE _/ FI)" [0, 0, 61] 60) |
                CWhile bexpr com ("(WHILE _/ DO _/ END)" [0, 61] 61)
 
 value "SKIP"
-value "IFB BTrue THEN SKIP ELSE SKIP FI"
+value "TEST BTrue THEN SKIP ELSE SKIP FI"
 
 definition fact_in_isabelle :: com where
  "fact_in_isabelle =
@@ -146,6 +146,13 @@ definition loop :: com where
 
 section \<open> evaluation of commands \<close>
 
-
+inductive ceval :: "com \<Rightarrow> state \<Rightarrow> state \<Rightarrow> HOL.bool" where
+  E_Skip: "ceval SKIP st st"
+| E_Ass: "aeval' st a1 = n \<Longrightarrow> ceval (x ::= a1) st (st(x := n))"
+| E_Seq: "ceval c1 st st' \<Longrightarrow> ceval c2 st' st'' \<Longrightarrow> ceval (c1 ;; c2) st st''"
+| E_IfTrue: "beval' st b = True \<Longrightarrow> ceval c1 st st' \<Longrightarrow> ceval (TEST b THEN c1 ELSE c2 FI) st st'"
+| E_IfFalse: "beval' st b = False \<Longrightarrow> ceval c2 st st' \<Longrightarrow> ceval (TEST b THEN c1 ELSE c2 FI) st st'"
+| E_WhileFalse: "beval' st b = False \<Longrightarrow> ceval (WHILE b DO c END) st st"
+| E_WhileTrue: "beval' st b = True \<Longrightarrow> ceval c st st' \<Longrightarrow> ceval (WHILE b DO c END) st' st'' \<Longrightarrow> ceval (WHILE b DO c END) st st''"
 
 end
